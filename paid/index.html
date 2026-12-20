@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Payment received · Caremel</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0F172A; --indigo:#4F46E5; --teal:#2DD4BF; --bg:#F8FAFC; --muted:#64748B; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--navy);
+         font-family:"Plus Jakarta Sans",system-ui,sans-serif; padding:24px; }
+  .card { width:min(520px,100%); background:#fff; border-radius:28px; padding:40px 32px 32px; text-align:center;
+          box-shadow:0 30px 80px -30px rgba(15,23,42,.35); position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; inset:0 0 auto 0; height:8px; background:linear-gradient(90deg,var(--indigo),var(--teal)); }
+  .logo { font-weight:800; font-size:26px; letter-spacing:-.5px; margin-bottom:26px; }
+  .logo span { color:var(--indigo); }
+  .badge { width:76px; height:76px; border-radius:50%; margin:0 auto 18px; display:grid; place-items:center;
+           background:#CCFBF1; color:#0F766E; font-size:38px; animation:pop .5s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes pop { from { transform:scale(.3); opacity:0; } }
+  h1 { font-size:28px; line-height:1.15; margin:0 0 10px; letter-spacing:-.5px; }
+  p { color:var(--muted); line-height:1.6; margin:0 0 14px; }
+  .code { font-family:"JetBrains Mono",monospace; font-size:30px; letter-spacing:3px; background:#EEF2FF; color:var(--indigo);
+          border-radius:16px; padding:14px; margin:6px 0 18px; }
+  .btn { display:inline-block; border:0; cursor:pointer; background:var(--teal); color:var(--navy); font:800 17px/1 inherit;
+         font-family:inherit; padding:17px 30px; border-radius:999px; text-decoration:none; box-shadow:0 10px 24px -10px rgba(45,212,191,.9); }
+  .btn:hover { transform:translateY(-1px); }
+  .spin { width:34px; height:34px; border-radius:50%; border:4px solid #E2E8F0; border-top-color:var(--indigo);
+          margin:8px auto 18px; animation:r 0.9s linear infinite; }
+  @keyframes r { to { transform:rotate(360deg); } }
+  form { display:flex; gap:10px; margin:6px 0 10px; }
+  input { flex:1; min-width:0; font-family:"JetBrains Mono",monospace; font-size:18px; letter-spacing:2px; text-transform:uppercase;
+          padding:14px 16px; border-radius:14px; border:1.5px solid #CBD5E1; }
+  input:focus { outline:3px solid #C7D2FE; border-color:var(--indigo); }
+  form .btn { padding:14px 20px; font-size:15px; }
+  .small { font-size:13px; }
+  .small a { color:var(--indigo); font-weight:700; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo">caremel<span>.</span></div>
+  <div class="badge">✓</div>
+
+  <section id="wait">
+    <h1>Payment received. Thank you!</h1>
+    <div class="spin"></div>
+    <p>Getting your test ready…</p>
+  </section>
+
+  <section id="ready" hidden>
+    <h1>Your test is ready</h1>
+    <p>Your access code (we’ve emailed it to you too):</p>
+    <div class="code" id="code"></div>
+    <a class="btn" id="go" href="/test/">Start my test →</a>
+    <p class="small" style="margin-top:16px">Taking you there in <b id="secs">5</b> seconds…</p>
+  </section>
+
+  <section id="used" hidden>
+    <h1>You’ve already signed up</h1>
+    <p>The code for this payment has been used to create an account. Log in with that email and password to carry on.</p>
+    <a class="btn" href="/test/#login">Log in to my test →</a>
+  </section>
+
+  <section id="mail" hidden>
+    <h1>Payment received. Thank you!</h1>
+    <p>We’re emailing your <b>access code</b> to the address you paid with. It usually arrives within a minute or two. Please check Spam and Promotions too.</p>
+    <form id="f">
+      <input id="in" placeholder="CML-XXXXXX" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Access code">
+      <button class="btn">Start →</button>
+    </form>
+  </section>
+
+  <p class="small" style="margin:18px 0 0">Need help? <a href="https://wa.me/917027613441?text=Hi!%20I%20paid%20for%20the%20Caremel%20test%20and%20need%20help." target="_blank" rel="noopener">WhatsApp us</a> and we’ll sort it out.</p>
+</main>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbxJUl5TGZ6QSDULjrqenCE9k-9KI3pouMwfEq-8PMjMlL_DN1QdBENnZOBk9L_LMeZrkw/exec';
+  var q = new URLSearchParams(location.search), id = q.get('razorpay_payment_id') || q.get('payment_id') || '';
+  var $ = function (x) { return document.getElementById(x); };
+  var show = function (k) { ['wait', 'ready', 'used', 'mail'].forEach(function (s) { $(s).hidden = s !== k; }); };
+  var link = function (c) { return '/test/?code=' + encodeURIComponent(c); };
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var c = $('in').value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^CML/, '');
+    if (c.length !== 6) { $('in').focus(); return; }
+    location.href = link('CML-' + c);
+  };
+  if (!/^pay_[A-Za-z0-9]{8,30}$/.test(id)) { show('mail'); return; }
+  var tries = 0;
+  function ask() {
+    tries++;
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'codeFor', paymentId: id }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r.found && r.code) {
+          $('code').textContent = r.code; $('go').href = link(r.code); show('ready');
+          var n = 5, t = setInterval(function () { n--; $('secs').textContent = n; if (n <= 0) { clearInterval(t); location.href = link(r.code); } }, 1000);
+        } else if (r.found && r.used) show('used');
+        else if (tries < 12) setTimeout(ask, 3000);
+        else show('mail');
+      })
+      .catch(function () { if (tries < 12) setTimeout(ask, 3000); else show('mail'); });
+  }
+  ask();
+})();
+</script>
+</body>
+</html>

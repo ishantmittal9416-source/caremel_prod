@@ -1,0 +1,4 @@
+# The Caremel test lives at caremel.in/test/. The sign-up layer, school library and thank-you page are in this folder;
+# every other test file comes, unchanged, from the test as it was on 19 Dec 2026 (deploy 6b2119f8).
+/test/*     https://6b2119f886772b1053c23113--caremel-preview.netlify.app/test/:splat     200
+/assets/*   https://6b2119f886772b1053c23113--caremel-preview.netlify.app/assets/:splat   200

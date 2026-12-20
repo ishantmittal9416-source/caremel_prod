@@ -1,113 +1,201 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caremel Future Labs | Corporate & Educational Transformation</title>
-    
-    <!-- Google Fonts: Plus Jakarta Sans (Sans) & Playfair Display (Serif) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#0f172a',
-                            primary: '#4f46e5',
-                            light: '#f8fafc'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caremel — Life skills you can see</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta property="og:title" content="Caremel — Life skills you can see">
+<meta property="og:description" content="India's first standardised life-readiness score, for Grades 6 to 12. Take the Caremel test from home.">
+<meta property="og:url" content="https://caremel.in/">
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="Caremel teaches and measures the life skills school never marks. Grade 6 to 12.">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,800;1,700&family=Inter:wght@400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body class="bg-brand-light text-slate-800 min-h-screen flex flex-col justify-center items-center p-6 antialiased font-sans">
+<body>
 
-    <!-- Header Section -->
-    <header class="text-center mb-20 max-w-3xl mx-auto mt-10">
-        <p class="text-brand-primary font-semibold tracking-widest uppercase text-xs mb-4">Caremel Future Labs</p>
-        <h1 class="text-4xl md:text-5xl font-serif font-bold text-brand-dark leading-tight mb-6">
-            Transforming behavior through <span class="italic text-slate-500">structured frameworks.</span>
-        </h1>
-        <p class="text-slate-500 text-base md:text-lg font-light leading-relaxed">
-            Select a division below to explore our specialized environments. We engineer high-impact experiences—from Socratic soft skills curriculums for students to non-directive coaching methodologies for corporate teams.
-        </p>
-    </header>
+<nav class="nav wrap" aria-label="Main">
+  <a href="#top" class="wordmark" aria-label="Caremel home">caremel<span>.</span></a>
+  <div class="nav-links">
+    <a href="#play">Play</a>
+    <a href="#journey">Journey</a>
+    <a href="#schools">Schools</a>
+    <a href="#talk">Talk to us</a>
+    <a class="pill teal glow" href="#play">Take the test <span aria-hidden="true">→</span></a>
+  </div>
+</nav>
 
-    <!-- The 2 Professional Blocks / Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl w-full">
-        
-        <!-- Block 1: Caremel Schools -->
-        <a href="view-source_https___caremel.in.html" class="group block bg-white rounded-sm shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300 relative overflow-hidden flex flex-col h-full">
-            <!-- Subtle Top Accent Line -->
-            <div class="absolute top-0 left-0 w-full h-1 bg-teal-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            
-            <div class="p-12 flex-grow">
-                <!-- Minimalist SVG Icon -->
-                <div class="mb-8 text-slate-400 group-hover:text-teal-600 transition-colors">
-                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14v7"></path>
-                    </svg>
-                </div>
-                
-                <h2 class="text-2xl font-serif font-bold text-brand-dark mb-4">Caremel Schools</h2>
-                <p class="text-slate-600 text-sm leading-relaxed font-light">
-                    Experiential, dialogic soft skills and life skills programs tailored for school students and higher education environments. Integrating emotional intelligence and design thinking directly into the academic calendar.
-                </p>
-            </div>
-            
-            <div class="px-12 pb-12 mt-auto">
-                <div class="inline-flex items-center gap-2 text-brand-dark font-semibold text-xs tracking-widest uppercase border-b border-transparent group-hover:border-teal-500 transition-colors pb-1">
-                    Enter School Division <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
-                </div>
-            </div>
-        </a>
+<main id="top">
 
-        <!-- Block 2: Caremel Corporate -->
-        <a href="hotel 2.html" class="group block bg-white rounded-sm shadow-sm border border-slate-200 hover:shadow-lg transition-all duration-300 relative overflow-hidden flex flex-col h-full">
-            <!-- Subtle Top Accent Line -->
-            <div class="absolute top-0 left-0 w-full h-1 bg-brand-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            
-            <div class="p-12 flex-grow">
-                <!-- Minimalist SVG Icon -->
-                <div class="mb-8 text-slate-400 group-hover:text-brand-primary transition-colors">
-                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                    </svg>
-                </div>
-                
-                <h2 class="text-2xl font-serif font-bold text-brand-dark mb-4">Caremel Corporate</h2>
-                <p class="text-slate-600 text-sm leading-relaxed font-light">
-                    Modern learning and development frameworks for high-stakes environments. We transition organizations from compliance to curiosity using evidence-based psychological safety and non-directive coaching models.
-                </p>
-            </div>
-            
-            <div class="px-12 pb-12 mt-auto">
-                <div class="inline-flex items-center gap-2 text-brand-dark font-semibold text-xs tracking-widest uppercase border-b border-transparent group-hover:border-brand-primary transition-colors pb-1">
-                    Enter Corporate Division <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
-                </div>
-            </div>
-        </a>
-
+<!-- HERO -->
+<header class="hero wrap">
+  <div class="hero-copy">
+    <p class="scribble">psst… exams aren’t the only test</p>
+    <h1>School tests maths.<br><span class="hl">Life tests everything else.</span></h1>
+    <p class="lead">Caremel teaches the skills that never make it to the report card, and shows you they’re growing. Grade 6 to 12.</p>
+    <div class="btns">
+      <a class="pill teal big" href="#play">Try a life question <span aria-hidden="true">→</span></a>
+      <a class="pill line big" href="#schools">For schools</a>
     </div>
+  </div>
 
-    <!-- Minimal Footer -->
-    <footer class="mt-24 text-center text-xs text-slate-400 font-light tracking-wide uppercase">
-        &copy; 2026 Caremel Future Labs.
-    </footer>
+  <div class="stage" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="sticker s1"><svg viewBox="0 0 120 120"><rect x="22" y="10" width="76" height="100" rx="14" fill="#0F172A"/><rect x="30" y="24" width="60" height="70" rx="6" fill="#EEF2FF"/><rect x="36" y="32" width="40" height="14" rx="7" fill="#4F46E5"/><rect x="44" y="52" width="40" height="14" rx="7" fill="#2DD4BF"/><rect x="36" y="72" width="30" height="14" rx="7" fill="#4F46E5"/><circle cx="60" cy="102" r="3" fill="#475569"/></svg><span>Fake forward?</span></div>
+    <div class="sticker s2"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#2DD4BF"/><circle cx="60" cy="60" r="34" fill="none" stroke="#0F172A" stroke-width="4" stroke-dasharray="6 6"/><text x="60" y="76" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="44" fill="#0F172A">₹</text></svg><span>Spot the catch</span></div>
+    <div class="sticker s3"><svg viewBox="0 0 120 120"><path d="M60 98s-38-22-38-50a20 20 0 0 1 38-9 20 20 0 0 1 38 9c0 28-38 50-38 50z" fill="#4F46E5"/><path d="M38 56h14l6-12 8 24 6-12h12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Name the feeling</span></div>
+    <div class="sticker s4"><svg viewBox="0 0 120 120"><path d="M18 36a14 14 0 0 1 14-14h40a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H44l-16 14V68a14 14 0 0 1-10-14z" fill="#0F172A"/><path d="M50 58h44a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12v10L82 96H50a12 12 0 0 1-12-12V70a12 12 0 0 1 12-12z" fill="#2DD4BF"/><circle cx="62" cy="77" r="4" fill="#0F172A"/><circle cx="75" cy="77" r="4" fill="#0F172A"/><circle cx="88" cy="77" r="4" fill="#0F172A"/></svg><span>Say no, kindly</span></div>
+    <div class="sticker s5"><svg viewBox="0 0 120 120"><path d="M60 16c18 12 26 30 26 50l-12 14H46L34 66c0-20 8-38 26-50z" fill="#EEF2FF" stroke="#0F172A" stroke-width="5"/><circle cx="60" cy="50" r="9" fill="#4F46E5"/><path d="M46 80l-10 20 18-8M74 80l10 20-18-8" fill="#2DD4BF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/></svg><span>Launch a plan</span></div>
+    <div class="sticker s6"><svg viewBox="0 0 120 120"><rect x="24" y="18" width="72" height="88" rx="8" fill="#fff" stroke="#0F172A" stroke-width="5"/><path d="M38 42h44M38 58h44M38 74h26" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="84" r="16" fill="#4F46E5"/><path d="M75 84l5 5 9-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Know your rights</span></div>
+  </div>
+</header>
 
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>Read a payslip</span><i>✦</i><span>Check before you share</span><i>✦</i><span>Disagree without a fight</span><i>✦</i><span>Budget ₹500</span><i>✦</i><span>Stay with something hard</span><i>✦</i><span>Write the complaint</span><i>✦</i><span>Pitch an idea</span><i>✦</i>
+  <span>Read a payslip</span><i>✦</i><span>Check before you share</span><i>✦</i><span>Disagree without a fight</span><i>✦</i><span>Budget ₹500</span><i>✦</i><span>Stay with something hard</span><i>✦</i><span>Write the complaint</span><i>✦</i><span>Pitch an idea</span><i>✦</i>
+</div></div>
+
+<!-- PLAY -->
+<section id="play" class="sec wrap play">
+  <div class="sec-head reveal">
+    <p class="tag">Play</p>
+    <h2>Can you pass life?</h2>
+    <p class="sub">Three real-life moments. Harder than they look.</p>
+  </div>
+  <div class="game reveal" id="game" aria-live="polite"></div>
+</section>
+
+<!-- FIVE SKILLS -->
+<section class="sec wrap">
+  <div class="sec-head reveal">
+    <p class="tag">What we grow</p>
+    <h2>Five skills. Tap one.</h2>
+  </div>
+  <div class="skills">
+    <button class="skill reveal" type="button" aria-pressed="false"><span class="sk-ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#2DD4BF"/><text x="24" y="32" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="22" fill="#0F172A">₹</text></svg></span><span class="sk-name">Money</span><span class="sk-back">Read the bill. Spot the catch.</span></button>
+    <button class="skill reveal" type="button" aria-pressed="false"><span class="sk-ico"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12" fill="none" stroke="#4F46E5" stroke-width="5"/><path d="M30 30l10 10" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/></svg></span><span class="sk-name">Thinking</span><span class="sk-back">Check before you believe.</span></button>
+    <button class="skill reveal" type="button" aria-pressed="false"><span class="sk-ico"><svg viewBox="0 0 48 48"><path d="M24 6v36M10 14h28" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/><path d="M10 14l-6 14h12zM38 14l-6 14h12z" fill="#4F46E5"/></svg></span><span class="sk-name">Rights &amp; ethics</span><span class="sk-back">Know the rule. Do the right thing.</span></button>
+    <button class="skill reveal" type="button" aria-pressed="false"><span class="sk-ico"><svg viewBox="0 0 48 48"><circle cx="17" cy="18" r="7" fill="#4F46E5"/><circle cx="31" cy="18" r="7" fill="#2DD4BF"/><path d="M5 40c2-8 7-12 12-12s10 4 12 12M19 40c2-8 7-12 12-12s10 4 12 12" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/></svg></span><span class="sk-name">Teamwork</span><span class="sk-back">Listen first. Keep the friend.</span></button>
+    <button class="skill reveal" type="button" aria-pressed="false"><span class="sk-ico"><svg viewBox="0 0 48 48"><path d="M24 42s-16-9-16-21a8 8 0 0 1 16-4 8 8 0 0 1 16 4c0 12-16 21-16 21z" fill="#4F46E5"/><path d="M16 24h6l3-5 3 9 2-4h4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sk-name">Self-control</span><span class="sk-back">Pause. Breathe. Then act.</span></button>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="sec journey-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag light">The journey</p>
+      <h2 class="light">Seven years.<br>One story.</h2>
+      <p class="sub light">Pick a grade.</p>
+    </div>
+    <div class="road" id="road" role="tablist" aria-label="Grade"></div>
+    <div class="stop" id="stop" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- GROWTH -->
+<section class="sec wrap grow">
+  <div class="sec-head reveal">
+    <p class="tag">One card</p>
+    <h2>Watch a child grow.</h2>
+    <p class="sub">Drag the slider.</p>
+  </div>
+  <div class="grow-box reveal">
+    <div class="card-live">
+      <div class="cl-top"><span class="cl-k">Caremel card</span><span class="cl-g" id="cl-g">Grade 6</span></div>
+      <div id="bars"></div>
+      <p class="illus">Illustration</p>
+    </div>
+    <div class="slider-wrap">
+      <label for="year" class="sr">Grade</label>
+      <input type="range" id="year" min="6" max="12" step="1" value="6">
+      <div class="ticks" aria-hidden="true"><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+      <p class="scribble small" id="grow-note">Grade 6: just starting</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOLS -->
+<section id="schools" class="sec schools-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="tag light">For schools</p>
+      <h2 class="light">See every child.<br><span class="hl-t">Not just their marks.</span></h2>
+    </div>
+    <div class="loop reveal" aria-label="Measure, teach, grow">
+      <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#334155" stroke-width="14"/><circle class="ring-arc" cx="100" cy="100" r="80" fill="none" stroke="#2DD4BF" stroke-width="14" stroke-linecap="round" stroke-dasharray="120 383"/></svg><span>repeat<br>every year</span></div>
+      <ol class="loop-steps"><li><b>Measure</b></li><li><b>Teach</b></li><li><b>Grow</b></li></ol>
+    </div>
+    <div class="bento">
+      <div class="bx heat-bx reveal">
+        <p class="bx-k">Your Grade 8, at a glance <span>illustration</span></p>
+        <div class="heat" id="heat"></div>
+      </div>
+      <div class="bx num-bx reveal"><b class="count" data-to="24">0</b><span>sessions a year</span></div>
+      <div class="bx num-bx teal reveal"><b>&lt;<span class="count" data-to="3">0</span>%</b><span>of school time</span></div>
+      <div class="bx num-bx reveal"><b class="count" data-to="5">0</b><span>skills on every child’s card</span></div>
+      <div class="bx ico-bx reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36" rx="5" fill="#EEF2FF"/><path d="M15 17h18M15 25h18M15 33h10" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/></svg><span>Fits NEP 2020 &amp; the Holistic Progress Card</span></div>
+      <div class="bx ico-bx reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="5" fill="#2DD4BF"/><circle cx="18" cy="22" r="5" fill="#0F172A"/><path d="M28 20h8M28 27h8" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/></svg><span>A report card with skill scores</span></div>
+      <div class="bx ico-bx reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38l12-12 8 8 16-18" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16h10v10" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Growth you can show, year on year</span></div>
+    </div>
+    <div class="btns center reveal"><a class="pill teal big" href="#talk">Start with one grade <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="sec wrap yard">
+  <div class="yard-row reveal">
+    <span class="yard-big">NEP 2020 &amp; HPC compliant</span>
+  </div>
+</section>
+
+<!-- WHY (one punchy stat) -->
+<section class="sec wrap why">
+  <div class="why-card reveal">
+    <div class="why-n"><span class="count" data-to="11">0</span>%</div>
+    <p>of rural 14–18 year olds could work out what a loan costs to repay.</p>
+    <p class="src">ASER 2023</p>
+    <p class="scribble why-s">we’d like that number to be 100.</p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec wrap founder">
+  <div class="f-badge reveal" aria-hidden="true"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="76" fill="#EEF2FF"/><circle cx="80" cy="64" r="26" fill="#4F46E5"/><path d="M30 136c6-28 26-42 50-42s44 14 50 42" fill="#0F172A"/><circle cx="122" cy="34" r="16" fill="#2DD4BF"/></svg></div>
+  <div class="reveal">
+    <p class="tag">Founded by Ishant Mittal</p>
+    <p class="f-quote">“We teach the arithmetic beautifully. We never teach <em>the life the arithmetic was for.</em>”</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="talk" class="sec cta">
+  <div class="wrap cta-in">
+    <h2 class="cta-h reveal">Let’s make life<br>skills visible.</h2>
+    <div class="btns reveal">
+      <a class="pill teal big" href="https://wa.me/917027613441?text=Hi%20Ishant%2C%20I%27d%20like%20to%20know%20more%20about%20Caremel." target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="pill ghost big" href="mailto:geniusishant94@gmail.com?subject=Caremel">Email us</a>
+    </div>
+  </div>
+  <div class="confetti-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+</main>
+
+<a class="float-cta" id="float-cta" href="#play" hidden><span class="fc-dot" aria-hidden="true"></span>Take the test</a>
+
+<div class="rzp-hidden" id="rzp-hidden" aria-hidden="true"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UDxXhL5xod6be1" async> </script> </form></div>
+
+<footer class="foot wrap">
+  <div class="foot-mark" aria-hidden="true">caremel<span>.</span></div>
+  <p class="fine"><a href="/test/">Have an access code? Start your test →</a></p>
+  <p class="fine">© 2026 Caremel Future Labs</p>
+</footer>
+
+<script src="js/curriculum.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
