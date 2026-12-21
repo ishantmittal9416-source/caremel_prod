@@ -6,6 +6,14 @@
   'use strict';
   var API = window.CAREMEL_API, SCH_KEY = 'caremel.schools.v1';
   if (!API) return;
+  /* Credit each sign-up to the ad campaign that brought the visitor (remembered by /js/src.js). */
+  (function () {
+    var base = API.call;
+    API.call = function (action, p, ms) {
+      if (action === 'signup' && window.CAREMEL_SRC) { var s = window.CAREMEL_SRC(); if (s) p = Object.assign({}, p, { src: s }); }
+      return base.call(API, action, p, ms);
+    };
+  })();
   /* A parent's phone number is required for every student (school link or paid). */
   function phoneRule() {
     var f = document.getElementById('af'), p = f && f.elements.parentPhone;

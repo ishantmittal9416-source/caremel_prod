@@ -78,6 +78,7 @@
 
   <p class="small" style="margin:18px 0 0">Need help? <a href="https://wa.me/917027613441?text=Hi!%20I%20paid%20for%20the%20Caremel%20test%20and%20need%20help." target="_blank" rel="noopener">WhatsApp us</a> and we’ll sort it out.</p>
 </main>
+<script src="/js/src.js"></script>
 <script>
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbxJUl5TGZ6QSDULjrqenCE9k-9KI3pouMwfEq-8PMjMlL_DN1QdBENnZOBk9L_LMeZrkw/exec';
@@ -95,7 +96,7 @@
   var tries = 0;
   function ask() {
     tries++;
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'codeFor', paymentId: id }) })
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'codeFor', paymentId: id, src: (window.CAREMEL_SRC && window.CAREMEL_SRC()) || undefined }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (r.found && r.code) {
