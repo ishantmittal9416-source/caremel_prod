@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,800;1,700&family=Inter:wght@400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/plans.css">
 </head>
 <body>
 
@@ -22,6 +23,7 @@
   <a href="#top" class="wordmark" aria-label="Caremel home">caremel<span>.</span></a>
   <div class="nav-links">
     <a href="#play">Play</a>
+    <a href="#plans">Plans</a>
     <a href="#journey">Journey</a>
     <a href="#schools">Schools</a>
     <a href="#talk">Talk to us</a>
@@ -67,6 +69,49 @@
     <p class="sub">Three real-life moments. Harder than they look.</p>
   </div>
   <div class="game reveal" id="game" aria-live="polite"></div>
+</section>
+
+<!-- PLANS -->
+<section id="plans" class="sec wrap plans">
+  <div class="sec-head reveal">
+    <p class="tag">Plans</p>
+    <h2>One test. <span class="hl">Simple prices.</span></h2>
+    <p class="sub">Pay once. No subscription. A friend’s referral code takes <span data-ref-off>₹100</span> off.</p>
+  </div>
+  <div class="plan-grid reveal">
+    <article class="plan-card">
+      <h3>Caremel Test</h3>
+      <p class="plan-price"><b data-price="test">₹499</b><span>one time</span></p>
+      <ul class="incl">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>All 5 skills, tested in depth</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>The Caremel report card, by email</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>The strongest skill, and what to work on next</li>
+      </ul>
+      <a class="pill dark big" href="#play" data-buy="test">Buy the test <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="plan-card hot">
+      <p class="plan-flag">Test + a conversation</p>
+      <h3>Test + counselling</h3>
+      <p class="plan-price"><b data-price="plus">₹1,499</b><span>one time</span></p>
+      <ul class="incl">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Everything in the Caremel Test</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>A 45-minute call to go through the report together</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>A 4-week plan for the skill that needs it most</li>
+      </ul>
+      <a class="pill teal big" href="#play" data-buy="plus">Buy test + counselling <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="plan-card">
+      <h3>Took it before?</h3>
+      <p class="plan-price"><b data-price="retake">₹299</b><span>retake</span></p>
+      <ul class="incl">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>A fresh test on the same login</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>A report card that shows what moved</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Or add the counselling call for <b data-price="counsel">₹1,000</b></span></li>
+      </ul>
+      <a class="pill line big" href="/next/">Retake or add counselling <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+  <p class="plan-fine reveal">Secure checkout by Razorpay · UPI, cards, netbanking · Already paid? <a href="/test/">Start with your code →</a></p>
 </section>
 
 <!-- FIVE SKILLS -->
@@ -149,7 +194,7 @@
 <!-- COMPLIANCE -->
 <section class="sec wrap yard">
   <div class="yard-row reveal">
-    <span class="yard-big">NEP 2020 &amp; HPC compliant</span>
+    <span class="yard-big">Aligned with NEP 2020 &amp; the HPC</span>
   </div>
 </section>
 
@@ -187,8 +232,6 @@
 
 <a class="float-cta" id="float-cta" href="#play" hidden><span class="fc-dot" aria-hidden="true"></span>Take the test</a>
 
-<div class="rzp-hidden" id="rzp-hidden" aria-hidden="true"><form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UDxXhL5xod6be1" async> </script> </form></div>
-
 <footer class="foot wrap">
   <div class="foot-mark" aria-hidden="true">caremel<span>.</span></div>
   <p class="fine"><a href="/test/">Have an access code? Start your test →</a></p>
@@ -197,6 +240,7 @@
 
 <script src="js/src.js"></script>
 <script src="js/curriculum.js"></script>
+<script src="js/checkout.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>

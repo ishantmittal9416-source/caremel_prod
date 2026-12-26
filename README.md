@@ -4,11 +4,19 @@ The Caremel website and the Caremel Life-Readiness Test. Netlify publishes this 
 
 | Path | What it is |
 |---|---|
-| `index.html`, `css/`, `js/` | The website (brand page, life quiz, ₹700 offer with the Razorpay button) |
+| `index.html`, `css/`, `js/` | The website (brand page, life quiz, plans: ₹499 test, ₹1,499 test + counselling, ₹299 retake) |
+| `js/checkout.js` | The checkout for every plan: the Caremel server sets the price and makes a Razorpay order, Razorpay takes the payment, the server verifies it. Preview sites (*.netlify.app) use Razorpay test mode |
+| `next/` | For students who took Caremel already: ₹299 retake, ₹1,000 counselling call |
 | `test/index.html`, `test/js/paid.js` | The test's sign-up layer: access codes for paid students, school links, required parent phone |
 | `test/schools/` | Caremel's school library: 698,189 schools (Grades 6–12) in 728 districts, all states and UTs. Built from the UDISE directory (DataMeet open copy, 2021) with `tools/build_library.py` |
-| `paid/` | The thank-you page Razorpay sends buyers to; it opens the test with their access code |
+| `paid/` | The thank-you page after a payment: the access code (test plans), retake ready, or counselling booked |
 | `_redirects` | Every other test file comes, unchanged, from the original test deploy (caremel-preview, 19 Dec 2026) |
 | `old-site/` | The previous site, kept for reference |
 
 The server is a Google Apps Script web app attached to the "Caremel Pilot — Test Data" Google Sheet. Secret keys live in its Script Properties, never in this repository.
+
+## Links to share
+
+- `caremel.in/?buy=test` and `caremel.in/?buy=plus` open the checkout straight away
+- `caremel.in/next/?buy=retake` and `caremel.in/next/?buy=counsel` for students who took the test
+- Add `&ref=REF-XXXXXX` (or `?ref=` on its own) to pass on a friend's referral code: it is kept for 60 days and applied at checkout
