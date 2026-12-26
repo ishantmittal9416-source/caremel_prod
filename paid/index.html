@@ -57,8 +57,21 @@
     <h1>Your test is ready</h1>
     <p>Your access code (we’ve emailed it to you too):</p>
     <div class="code" id="code"></div>
+    <p id="plusNote" hidden>Your <b>counselling call</b> is included. Once the report card reaches you, we’ll WhatsApp you to book a time.</p>
     <a class="btn" id="go" href="/test/">Start my test →</a>
-    <p class="small" style="margin-top:16px">Taking you there in <b id="secs">5</b> seconds…</p>
+    <p class="small" style="margin-top:16px">Taking you there in <b id="secs">8</b> seconds…</p>
+  </section>
+
+  <section id="retake" hidden>
+    <h1>Your retake is ready</h1>
+    <p>The student logs in with the <b>same email and password</b> as last time. A fresh test opens straight away, and the new report card shows how each skill has moved.</p>
+    <a class="btn" href="/test/#login">Log in to start →</a>
+  </section>
+
+  <section id="counsel" hidden>
+    <h1>Your counselling call is booked in</h1>
+    <p>Thank you. We’ve emailed you the next step. We’ll also WhatsApp you within a day to fix a time that suits you.</p>
+    <a class="btn" href="https://wa.me/917027613441?text=Hi!%20I%E2%80%99d%20like%20to%20book%20my%20Caremel%20counselling%20call." target="_blank" rel="noopener">Pick a time on WhatsApp →</a>
   </section>
 
   <section id="used" hidden>
@@ -84,8 +97,17 @@
   var API = 'https://script.google.com/macros/s/AKfycbxJUl5TGZ6QSDULjrqenCE9k-9KI3pouMwfEq-8PMjMlL_DN1QdBENnZOBk9L_LMeZrkw/exec';
   var q = new URLSearchParams(location.search), id = q.get('razorpay_payment_id') || q.get('payment_id') || '';
   var $ = function (x) { return document.getElementById(x); };
-  var show = function (k) { ['wait', 'ready', 'used', 'mail'].forEach(function (s) { $(s).hidden = s !== k; }); };
+  var show = function (k) { ['wait', 'ready', 'used', 'mail', 'retake', 'counsel'].forEach(function (s) { $(s).hidden = s !== k; }); };
   var link = function (c) { return '/test/?code=' + encodeURIComponent(c); };
+  function ready(code, plan) {
+    $('code').textContent = code; $('go').href = link(code); $('plusNote').hidden = plan !== 'plus'; show('ready');
+    var n = plan === 'plus' ? 12 : 8; $('secs').textContent = n;
+    var t = setInterval(function () { n--; $('secs').textContent = n; if (n <= 0) { clearInterval(t); location.href = link(code); } }, 1000);
+  }
+  /* The new checkout sends buyers here with ?plan= (and ?code= for the test plans). */
+  var plan = q.get('plan'), given = String(q.get('code') || '').toUpperCase();
+  if (plan === 'retake' || plan === 'counsel') { show(plan); return; }
+  if (/^CML-[A-Z0-9]{6}$/.test(given)) { ready(given, plan); return; }
   $('f').onsubmit = function (e) {
     e.preventDefault();
     var c = $('in').value.toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^CML/, '');
@@ -99,10 +121,9 @@
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'codeFor', paymentId: id, src: (window.CAREMEL_SRC && window.CAREMEL_SRC()) || undefined }) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
-        if (r.found && r.code) {
-          $('code').textContent = r.code; $('go').href = link(r.code); show('ready');
-          var n = 5, t = setInterval(function () { n--; $('secs').textContent = n; if (n <= 0) { clearInterval(t); location.href = link(r.code); } }, 1000);
-        } else if (r.found && r.used) show('used');
+        if (r.found && (r.plan === 'retake' || r.plan === 'counsel')) show(r.plan);
+        else if (r.found && r.code) ready(r.code, r.plan);
+        else if (r.found && r.used) show('used');
         else if (tries < 12) setTimeout(ask, 3000);
         else show('mail');
       })

@@ -98,6 +98,7 @@
     });
   }
   var TEST_URL = '/test/';
+  var REF = function () { return window.CaremelCheckout ? window.CaremelCheckout.ref() : ''; };
   function drawOffer() {
     var got = score.filter(Boolean).length, f = FEEL.filter(function (x) { return x[0] === feel; })[0];
     var rows = ALL.map(function (k) {
@@ -116,24 +117,51 @@
             '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Your strongest skill, and what to work on next</li>' +
             '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>At home, at your pace, in English or Hindi</li>' +
           '</ul>' +
-          '<div class="price"><b>₹700</b><span>one time · that’s ₹140 a skill<br>no subscription</span></div>' +
+          '<div class="plan-pick" role="group" aria-label="Choose a plan">' +
+            '<button type="button" class="plan-opt" data-plan="test" aria-pressed="true"><b class="pp-test">₹499</b><span>Test + report card</span></button>' +
+            '<button type="button" class="plan-opt" data-plan="plus" aria-pressed="false"><b class="pp-plus">₹1,499</b><span>+ a 45-minute counselling call</span></button>' +
+          '</div>' +
           '<button type="button" class="unlock" id="unlock"><span class="unlock-shine" aria-hidden="true"></span>Unlock my full test <span aria-hidden="true">→</span></button>' +
           '<p class="pay-msg" id="pay-msg" role="status"></p>' +
+          (REF() ? '<p class="ref-note">Friend’s code <b>' + esc(REF()) + '</b> applied at checkout: you save ₹100.</p>' : '') +
           '<p class="after">Pay, and the test opens straight away. Your access code is emailed to you too.</p>' +
           '<p class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Razorpay · UPI, cards, netbanking</p>' +
           '<p class="offer-links"><a href="' + WA('Hi! I tried the Caremel life quiz (' + got + '/3). I have a question before I buy the full test.') + '" target="_blank" rel="noopener">Ask us something first</a> · <a href="' + WA('Hi! I tried the Caremel life quiz. I’d like the Caremel test for students at our school.') + '" target="_blank" rel="noopener">I’m buying for a school</a> · <button type="button" class="linkbtn" id="again">Play again</button></p>' +
           '<p class="offer-links">Already paid? <a href="' + TEST_URL + '">Start with your code →</a></p>' +
+          '<p class="offer-links">Took Caremel before? <a href="/next/">Retake it, or book a counselling call →</a></p>' +
         '</div>' +
       '</div>';
     $('again').onclick = function () { gi = 0; score = []; feel = null; drawGame(); };
+    var pick = 'test';
+    Array.prototype.forEach.call(game.querySelectorAll('.plan-opt'), function (b) {
+      b.onclick = function () { pick = b.dataset.plan; Array.prototype.forEach.call(game.querySelectorAll('.plan-opt'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); };
+    });
+    if (window.CaremelCheckout) window.CaremelCheckout.plans().then(function (r) {
+      var t = game.querySelector('.pp-test'), p = game.querySelector('.pp-plus');
+      if (t) t.textContent = '₹' + r.plans.test.price.toLocaleString('en-IN'); if (p) p.textContent = '₹' + r.plans.plus.price.toLocaleString('en-IN');
+    });
     $('unlock').onclick = function () {
-      var b = document.querySelector('#rzp-hidden .razorpay-payment-button a, #rzp-hidden .razorpay-payment-button button, #rzp-hidden .PaymentButton');
-      if (b) { b.click(); return; }
-      $('pay-msg').innerHTML = 'The secure checkout didn’t open here. <a href="' + WA('Hi! I’d like to buy the Caremel test (₹700) for myself. The checkout didn’t open for me.') + '" target="_blank" rel="noopener">Message us and we’ll send you a payment link</a>.';
+      if (window.CaremelCheckout) { window.CaremelCheckout.open({ plan: pick }); return; }
+      $('pay-msg').innerHTML = 'The secure checkout didn’t open here. <a href="' + WA('Hi! I’d like to buy the Caremel test for myself. The checkout didn’t open for me.') + '" target="_blank" rel="noopener">Message us and we’ll send you a payment link</a>.';
     };
     if (got >= 2) { var r = game.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120); }
   }
   drawGame();
+
+  /* ---------- the plans section: each button opens the checkout ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (b) {
+    b.addEventListener('click', function (e) { if (!window.CaremelCheckout) return; e.preventDefault(); window.CaremelCheckout.open({ plan: b.getAttribute('data-buy') }); });
+  });
+  if (window.CaremelCheckout) window.CaremelCheckout.plans().then(function (r) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-price]'), function (el) { var p = r.plans[el.getAttribute('data-price')]; if (p) el.textContent = '₹' + p.price.toLocaleString('en-IN'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ref-off]'), function (el) { el.textContent = '₹' + (r.refDiscount || 100); });
+  });
+  /* Links you can share: caremel.in/?buy=test, ?buy=plus, ?buy=retake, ?buy=counsel (add &ref=REF-XXXXXX for a friend's code). */
+  (function () {
+    var buy = new URLSearchParams(location.search).get('buy');
+    if (buy === 'retake' || buy === 'counsel') location.replace('/next/?buy=' + buy);
+    else if ((buy === 'test' || buy === 'plus') && window.CaremelCheckout) setTimeout(function () { window.CaremelCheckout.open({ plan: buy }); }, 300);
+  })();
 
   /* ---------- floating 'Take the test' button ---------- */
   var fc = $('float-cta'), hero = document.querySelector('.hero'), playSec = $('play'), talk = $('talk');
