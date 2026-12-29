@@ -1,4 +1,7 @@
 /* Caremel checkout: every plan through one Razorpay checkout.
+   CaremelCheckout.buy({ plan: 'test' | 'plus' }) is one tap: Razorpay opens straight away and asks for the phone and email itself
+   (a friend's code from a ?ref= link is applied on the way). buy({ plan, onDone: fn }) lets a page use the access code in place.
+   CaremelCheckout.askRef({ plan }) asks for a friend's referral code first, then does the same.
    CaremelCheckout.open({ plan: 'test' | 'plus' | 'retake' | 'counsel' }) opens a short form, asks the Caremel server for an order
    (the server sets the price, checks referral codes and retake eligibility), opens Razorpay, then confirms the payment with the server.
    Preview sites (*.netlify.app) use Razorpay test mode; caremel.in takes real payments. */
@@ -59,7 +62,12 @@
     '.ck-sum .tot{font-weight:800;font-size:17px;border-top:1px solid #E2E8F0;margin-top:6px;padding-top:8px}.ck-sum .off{color:#047857}' +
     '.ck-pay{width:100%;border:2px solid #0F172A;border-radius:999px;background:#2DD4BF;color:#0F172A;font:inherit;font-weight:800;font-size:18px;min-height:56px;cursor:pointer;box-shadow:4px 4px 0 #0F172A}' +
     '.ck-pay:disabled{opacity:.55;cursor:default;box-shadow:none}.ck-msg{margin:12px 0 0;font-size:14px;min-height:1em;color:#334155}.ck-msg.bad{color:#B91C1C}.ck-msg a{color:#4F46E5;font-weight:700}' +
-    '.ck-fine{margin:12px 0 0;font-size:12.5px;color:#64748B;text-align:center}.ck-test{background:#FEF3C7;color:#92400E;border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 14px}';
+    '.ck-fine{margin:12px 0 0;font-size:12.5px;color:#64748B;text-align:center}.ck-test{background:#FEF3C7;color:#92400E;border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 14px}' +
+    '.ck-bg.ck-w{align-items:center}.ck-wait{width:min(360px,100%);text-align:center;padding:30px 24px 26px}.ck-wait b{display:block;font-size:19px;letter-spacing:-.01em;margin:0 0 4px}' +
+    '.ck-wait p{margin:0;color:#475569;font-size:14px}.ck-spin{width:40px;height:40px;border-radius:50%;border:4px solid #E2E8F0;border-top-color:#4F46E5;margin:0 auto 16px;animation:ckr .8s linear infinite}' +
+    '@keyframes ckr{to{transform:rotate(360deg)}}.ck-ok{width:48px;height:48px;border-radius:50%;background:#CCFBF1;color:#0F766E;font-size:26px;line-height:48px;margin:0 auto 14px}' +
+    '.ck-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:2147483000;background:#0F172A;color:#fff;border-radius:999px;padding:12px 20px;font:600 14.5px/1.35 system-ui,sans-serif;box-shadow:0 12px 30px rgba(15,23,42,.35);max-width:calc(100% - 28px);text-align:center}' +
+    '.ck-toast a,.ck-toast button{color:#5EEAD4;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}';
   document.head.appendChild(css);
 
   /* ---------- the form ---------- */
@@ -111,6 +119,7 @@
     Array.prototype.forEach.call(bg.querySelectorAll('.ck-plan'), function (b) { b.onclick = function () { plan = b.dataset.p; draw(); }; });
     plans().then(function (r) { P = r; draw(); });
     draw();
+    if (opt.note) msg(esc(opt.note), true);
 
     /* referral code: prefilled from a ?ref= link, checked with the server */
     var refIn = f.elements.ref, refTimer = 0;
@@ -195,5 +204,91 @@
     };
   }
 
-  window.CaremelCheckout = { open: open, plans: plans, ref: storedRef, test: TEST };
+  /* ---------- one tap: straight to Razorpay ---------- */
+  var tapBusy = false;
+  function toast(html, ms) {
+    var old = document.querySelector('.ck-toast'); if (old) old.remove();
+    var t = document.createElement('div'); t.className = 'ck-toast'; t.setAttribute('role', 'status'); t.innerHTML = html;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, ms || 6000); return t;
+  }
+  function waitCard(title, sub, done) {
+    var w = document.createElement('div'); w.className = 'ck-bg ck-w';
+    w.innerHTML = '<div class="ck ck-wait" role="status" aria-live="polite">' + (done ? '<div class="ck-ok">✓</div>' : '<div class="ck-spin"></div>') +
+      '<b>' + esc(title) + '</b><p>' + esc(sub || '') + '</p></div>';
+    document.body.appendChild(w); return w;
+  }
+  function buy(opt) {
+    opt = opt || {};
+    if (opt.plan === 'retake' || opt.plan === 'counsel') return open(opt);   /* these need the student's login email: short form */
+    var plan = opt.plan === 'plus' ? 'plus' : 'test';
+    if (tapBusy) return; tapBusy = true;
+    var refCode = opt.ref || storedRef(), P = DEF;
+    var w = waitCard('Opening secure payment…', INFO[plan].t + (TEST ? ' · test mode' : ''));
+    function done() { tapBusy = false; if (w) { w.remove(); w = null; } }
+    Promise.all([call('order', { plan: plan, express: true, ref: refCode, test: TEST, src: src() }), loadRzp(), plans().then(function (r) { P = r; })]).then(function (res) {
+      var o = res[0];
+      if (!o || !o.ok) throw { user: (o && o.error) || 'We couldn’t start the payment.' };
+      var desc = o.title + (o.discount ? ' · friend’s code −' + inr(o.discount) : '');
+      var rz = new window.Razorpay({
+        key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.orderId, name: 'Caremel', description: desc,
+        prefill: o.prefill || {}, notes: { plan: o.plan }, theme: { color: '#4F46E5' }, remember_customer: true,
+        handler: function (r) {
+          w = waitCard('Payment received', 'Getting your access code ready…', true);
+          var tries = 0;
+          (function confirm() {
+            tries++;
+            call('verify', { orderId: r.razorpay_order_id, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature, src: src() }).then(function (v) {
+              if (!v.ok) throw { user: v.error };
+              try { localStorage.removeItem('caremel.ref'); } catch (e) {}
+              if (opt.onDone && opt.onDone(v) === true) { done(); return; }
+              location.href = String(v.next || '/paid/').replace(/^https:\/\/caremel\.in/, location.origin);
+            }).catch(function (err) {
+              if (!(err && err.user) && tries < 4) return setTimeout(confirm, 2500);
+              location.href = '/paid/?razorpay_payment_id=' + encodeURIComponent(r.razorpay_payment_id);
+            });
+          })();
+        },
+        modal: { ondismiss: function () { if (!w || !/received/.test(w.textContent)) { done(); toast('Payment not completed. Tap <b>Take the test</b> again whenever you’re ready.'); } } }
+      });
+      if (w) { w.remove(); w = null; }
+      rz.open();
+      if (o.refNote) { try { localStorage.removeItem('caremel.ref'); } catch (e) {} toast(esc(o.refNote) + ' You’re paying the full price.', 8000); }
+    }).catch(function (err) {
+      done();
+      /* the one-tap route failed (old server, network): fall back to the short form, which shows the reason */
+      open({ plan: plan, ref: refCode, note: err && err.user ? err.user : 'The quick checkout didn’t open, so here is the short form instead.' });
+    });
+  }
+  /* a friend's code typed by hand: check it, then pay in one tap */
+  function askRef(opt) {
+    opt = opt || {};
+    var plan = opt.plan === 'plus' ? 'plus' : 'test';
+    var bg = document.createElement('div'); bg.className = 'ck-bg ck-w';
+    bg.innerHTML = '<div class="ck" role="dialog" aria-modal="true" aria-labelledby="ckRt"><button type="button" class="ck-x" aria-label="Close">×</button>' +
+      '<h3 id="ckRt">Friend’s referral code</h3><p class="ck-s">It takes ₹100 off. It looks like REF-7K2P9Q.</p>' +
+      '<form novalidate><label class="ck-ref">Code<input name="ref" maxlength="12" autocomplete="off" spellcheck="false" placeholder="REF-XXXXXX"></label>' +
+      '<p class="ck-note" id="ckRq"></p><button class="ck-pay" type="submit">Apply and pay →</button></form></div>';
+    document.body.appendChild(bg);
+    var f = bg.querySelector('form'), inp = f.elements.ref, n = bg.querySelector('#ckRq'), btn = f.querySelector('.ck-pay');
+    function close() { bg.remove(); }
+    bg.querySelector('.ck-x').onclick = close;
+    bg.addEventListener('mousedown', function (e) { if (e.target === bg) close(); });
+    inp.value = storedRef(); setTimeout(function () { inp.focus(); }, 30);
+    plans().then(function (P) { btn.textContent = 'Apply and pay ' + inr(P.plans[plan].price - (P.refDiscount || 100)) + ' →'; });
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      if (!inp.value.trim()) { inp.focus(); n.className = 'ck-note bad'; n.textContent = 'Type the code your friend shared.'; return; }
+      btn.disabled = true; n.className = 'ck-note'; n.textContent = 'Checking the code…';
+      call('refCheck', { code: inp.value }).then(function (r) {
+        if (!r.valid) { btn.disabled = false; n.className = 'ck-note bad'; n.textContent = r.message || 'That code didn’t work.'; return; }
+        close(); buy({ plan: plan, ref: r.code, onDone: opt.onDone });
+      }).catch(function () { btn.disabled = false; n.className = 'ck-note bad'; n.textContent = 'We couldn’t check the code just now. Please try again.'; });
+    };
+  }
+  /* warm up: fetch the prices and Razorpay's script while the visitor reads, so the payment opens fast */
+  function warm() { if (/[?&]school=/.test(location.search)) return; plans(); loadRzp().catch(function () {}); }
+  if (document.readyState === 'complete') setTimeout(warm, 1200);
+  else window.addEventListener('load', function () { setTimeout(warm, 1200); });
+
+  window.CaremelCheckout = { open: open, buy: buy, askRef: askRef, plans: plans, ref: storedRef, test: TEST };
 })();

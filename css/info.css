@@ -1,0 +1,59 @@
+/* What you get · sample report card · why a Caremel score matters (Dec 2026) */
+.hero-fine{margin:16px 0 0;font-size:14px;color:var(--ink3)}
+.hero-fine a{color:var(--indigo);font-weight:600}
+
+.steps4{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:none}
+.steps4 li{background:#fff;border:2px solid #E2E8F0;border-radius:24px;padding:22px 20px;position:relative}
+.steps4 b{display:block;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;margin:12px 0 6px}
+.steps4 p{margin:0;font-size:15px;line-height:1.5;color:var(--ink3)}
+.st-n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-family:"Inter Tight",sans-serif}
+.steps4 li:first-child .st-n{background:var(--teal);color:var(--navy)}
+@media (max-width:900px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps4{grid-template-columns:1fr}}
+
+.get-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:900px){.get-grid{grid-template-columns:1fr}}
+.get-list h3{margin:0;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.03em}
+.get-list .incl{margin:22px 0 28px}
+.get-list .incl b{font-weight:700}
+.get-fine{margin:16px 0 0;font-size:14px;color:var(--ink3)}
+
+/* the sample report card */
+.rc{background:#fff;border:2px solid var(--navy);border-radius:28px;padding:clamp(20px,3vw,30px);box-shadow:10px 10px 0 var(--navy);transform:rotate(-1deg)}
+.rc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rc-brand{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:24px;letter-spacing:-.04em}.rc-brand i{font-style:normal;color:var(--teal)}
+.rc-tag{background:var(--in50);color:var(--indigo);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.rc-who{margin:6px 0 18px;font-size:13.5px;color:var(--slate)}
+.rc-rows{display:grid;gap:12px}
+.rc-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 104px;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.rc-bar{height:12px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.rc-bar i{display:block;height:100%;border-radius:999px;background:var(--indigo)}
+.rc-row.top .rc-bar i{background:var(--teal)}
+.rc-row.low .rc-bar i{background:#F59E0B}
+.rc-lv{text-align:right;font-weight:800;font-size:13.5px}.rc-lv small{display:block;font-weight:500;color:var(--slate);font-size:11.5px}
+.rc-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 12px}
+.rc-box{border-radius:16px;padding:12px 14px}.rc-box small,.rc-step small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:3px}
+.rc-box b{font-size:14.5px;line-height:1.3}
+.rc-box.str{background:var(--te50)}.rc-box.nxt{background:#FEF3C7}
+.rc-step{margin:0;background:#F8FAFC;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45}
+@media (max-width:520px){.rc{transform:none;box-shadow:6px 6px 0 var(--navy)}.rc-row{grid-template-columns:1fr 92px}.rc-bar{grid-column:1/-1;grid-row:2}.rc-two{grid-template-columns:1fr}}
+
+/* why a Caremel score matters */
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr}}
+.wcard{background:#fff;border:2px solid #E2E8F0;border-radius:28px;padding:clamp(22px,3vw,34px)}
+.wcard h3{margin:6px 0 14px;font-family:"Inter Tight",sans-serif;font-weight:800;font-size:clamp(22px,2.3vw,27px);letter-spacing:-.03em;line-height:1.15}
+.wcard ul{margin:0;padding:0 0 0 20px;display:grid;gap:10px}
+.wcard li{font-size:16px;line-height:1.5;color:var(--ink2)}.wcard li b{color:var(--navy)}
+.w-n{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:15px;color:var(--indigo)}
+.wcard.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.wcard.dark .w-n{color:var(--teal)}.wcard.dark>p{margin:16px 0 0;font-size:16px;line-height:1.55;color:#CBD5E1}
+.qa{display:grid;gap:6px}
+.qa p{margin:0;font-size:15.5px;line-height:1.45}
+.qa .q{font-weight:700;color:var(--teal)}
+.qa .a{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 13px;color:#F1F5F9;margin-bottom:8px}
+.score-note{margin:28px auto 0;max-width:760px;text-align:center;font-size:16px;line-height:1.55;color:var(--ink3)}
+.score-note b{color:var(--navy)}
+.score .btns.center{margin-top:28px}
+.score-ref{text-align:center}
+.plan-fine .linkbtn{font-size:inherit;padding:0;min-height:0}
