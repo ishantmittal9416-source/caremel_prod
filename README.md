@@ -5,7 +5,7 @@ The Caremel website and the Caremel Life-Readiness Test. Netlify publishes this 
 | Path | What it is |
 |---|---|
 | `index.html`, `css/`, `js/` | The website (brand page, life quiz, plans: ₹499 test, ₹1,499 test + counselling, ₹299 retake) |
-| `js/checkout.js` | The checkout for every plan: the Caremel server sets the price and makes a Razorpay order, Razorpay takes the payment, the server verifies it. Preview sites (*.netlify.app) use Razorpay test mode |
+| `js/checkout.js` | The checkout for every plan. `buy()` is one tap: Razorpay opens straight away and asks for the phone and email itself; the server copies them from the payment. Retake and counselling use a short form (they need the student's login email). Preview sites (*.netlify.app) use Razorpay test mode |
 | `next/` | For students who took Caremel already: ₹299 retake, ₹1,000 counselling call |
 | `test/index.html`, `test/js/paid.js` | The test's sign-up layer: access codes for paid students, school links, required parent phone |
 | `test/schools/` | Caremel's school library: 698,189 schools (Grades 6–12) in 728 districts, all states and UTs. Built from the UDISE directory (DataMeet open copy, 2021) with `tools/build_library.py` |
