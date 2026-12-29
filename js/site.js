@@ -141,16 +141,19 @@
       if (t) t.textContent = '₹' + r.plans.test.price.toLocaleString('en-IN'); if (p) p.textContent = '₹' + r.plans.plus.price.toLocaleString('en-IN');
     });
     $('unlock').onclick = function () {
-      if (window.CaremelCheckout) { window.CaremelCheckout.open({ plan: pick }); return; }
+      if (window.CaremelCheckout) { window.CaremelCheckout.buy({ plan: pick }); return; }
       $('pay-msg').innerHTML = 'The secure checkout didn’t open here. <a href="' + WA('Hi! I’d like to buy the Caremel test for myself. The checkout didn’t open for me.') + '" target="_blank" rel="noopener">Message us and we’ll send you a payment link</a>.';
     };
     if (got >= 2) { var r = game.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 120); }
   }
   drawGame();
 
-  /* ---------- the plans section: each button opens the checkout ---------- */
+  /* ---------- every 'Take the test' / 'Buy' button opens Razorpay in one tap; [data-ref] asks for a friend's code first ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function (b) {
-    b.addEventListener('click', function (e) { if (!window.CaremelCheckout) return; e.preventDefault(); window.CaremelCheckout.open({ plan: b.getAttribute('data-buy') }); });
+    b.addEventListener('click', function (e) { if (!window.CaremelCheckout) return; e.preventDefault(); window.CaremelCheckout.buy({ plan: b.getAttribute('data-buy') }); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ref]'), function (b) {
+    b.addEventListener('click', function (e) { if (!window.CaremelCheckout) return; e.preventDefault(); window.CaremelCheckout.askRef({ plan: b.getAttribute('data-ref') || 'test' }); });
   });
   if (window.CaremelCheckout) window.CaremelCheckout.plans().then(function (r) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-price]'), function (el) { var p = r.plans[el.getAttribute('data-price')]; if (p) el.textContent = '₹' + p.price.toLocaleString('en-IN'); });
@@ -160,7 +163,7 @@
   (function () {
     var buy = new URLSearchParams(location.search).get('buy');
     if (buy === 'retake' || buy === 'counsel') location.replace('/next/?buy=' + buy);
-    else if ((buy === 'test' || buy === 'plus') && window.CaremelCheckout) setTimeout(function () { window.CaremelCheckout.open({ plan: buy }); }, 300);
+    else if ((buy === 'test' || buy === 'plus') && window.CaremelCheckout) setTimeout(function () { window.CaremelCheckout.buy({ plan: buy }); }, 150);
   })();
 
   /* ---------- floating 'Take the test' button ---------- */

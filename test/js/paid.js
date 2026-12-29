@@ -86,7 +86,10 @@
     '.pd-list li{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.35;font-weight:500;color:#0F172A}' +
     '.pd-list li[aria-selected=true],.pd-list li:hover{background:#EEF2FF}.pd-list .sub{display:block;color:#64748B;font-size:12px;font-weight:400}' +
     '.pd-list li.note{color:#64748B;cursor:default;background:none}.pd-hint{font-size:13px;color:#64748B;margin:-4px 0 4px}' +
-    '.pd-hint button{font:inherit;color:#4F46E5;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}';
+    '.pd-hint button{font:inherit;color:#4F46E5;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}' +
+    '.pd-buy{margin-top:10px}.pd-buybtn{display:block;width:100%;margin:8px 0 6px;border:2px solid #0F172A;border-radius:999px;background:#2DD4BF;color:#0F172A;font:inherit;font-weight:800;font-size:16px;min-height:50px;cursor:pointer;box-shadow:3px 3px 0 #0F172A}' +
+    '.pd-buybtn:hover{background:#5EEAD4}.pd-buysub{display:block;margin:0 0 8px}.pd-lnk{font:inherit;color:#4F46E5;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}' +
+    '.pd-paid{background:#ECFDF5;border:1.5px solid #A7F3D0;color:#065F46;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}';
   document.head.appendChild(css);
 
   /* ---------- the access code ---------- */
@@ -97,7 +100,9 @@
     d.innerHTML = '<label>Access code <small>· in the email we sent after your payment</small>' +
       '<input name="accessCode" id="pdCode" required maxlength="12" autocomplete="off" spellcheck="false" placeholder="CML-XXXXXX" value="' + esc(mem.code) + '"></label>' +
       '<div class="pd-msg" id="pdMsg" aria-live="polite"></div>' +
-      '<div class="pd-note">No code yet? <a href="https://caremel.in/#plans" id="pdBuy">Get the Caremel test for ₹499 →</a><br>Taking the test through your school? Use the link your school gave you.</div>';
+      '<div class="pd-note pd-buy" id="pdBuyBox"><b>No code yet?</b> <button type="button" class="pd-buybtn" id="pdBuy">Pay ₹499 and start now →</button>' +
+      '<span class="pd-buysub">One tap: UPI, card or netbanking. Your code fills in here. <a href="https://caremel.in/#get" target="_blank" rel="noopener">What do I get?</a> · <button type="button" class="pd-lnk" id="pdRef">Friend’s referral code?</button></span>' +
+      'Taking the test through your school? Use the link your school gave you.</div>';
     return d;
   }
   function showCheck(r) {
@@ -331,7 +336,22 @@
     if (sec) { sec.insertAdjacentHTML('beforeend', '<option value="-">-</option>'); sec.value = '-'; var l = sec.closest('label'); if (l) l.style.display = 'none'; }
     var roll = f.elements.rollNo; if (roll) { var l2 = roll.closest('label'); if (l2) l2.style.display = 'none'; }
     if (mem.code) check(false);
-    orig.call(API, 'plans', {}).then(function (r) { var a = document.getElementById('pdBuy'); if (a && r && r.plans) a.textContent = 'Get the Caremel test for ₹' + r.plans.test.price.toLocaleString('en-IN') + ' →'; }).catch(function () {});
+    orig.call(API, 'plans', {}).then(function (r) { var a = document.getElementById('pdBuy'); if (a && r && r.plans) a.textContent = 'Pay ₹' + r.plans.test.price.toLocaleString('en-IN') + ' and start now →'; }).catch(function () {});
+    /* pay right here: Razorpay opens at once, and the new code fills in without leaving the page */
+    function paidHere(v) {
+      var inp = document.getElementById('pdCode'); if (!v || !v.code || !inp) return false;
+      inp.value = v.code; mem.check = null; check(true);
+      var box = document.getElementById('pdBuyBox');
+      if (box) { box.className = 'pd-paid'; box.innerHTML = '✓ <b>Payment received.</b> Your access code <b>' + esc(v.code) + '</b> is filled in' + (v.emailedTo ? ' and emailed to ' + esc(v.emailedTo) : '') + '. Take a screenshot to keep it, then fill in the rest below.'; }
+      try { inp.closest('.pd-code').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      return true;
+    }
+    document.getElementById('pdBuy').onclick = function () {
+      if (window.CaremelCheckout) window.CaremelCheckout.buy({ plan: 'test', onDone: paidHere }); else location.href = 'https://caremel.in/?buy=test';
+    };
+    document.getElementById('pdRef').onclick = function () {
+      if (window.CaremelCheckout) window.CaremelCheckout.askRef({ plan: 'test', onDone: paidHere }); else location.href = 'https://caremel.in/#plans';
+    };
   }
   function start() {
     var app = document.getElementById('app'); if (!app) return;

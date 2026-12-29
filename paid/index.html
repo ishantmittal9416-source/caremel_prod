@@ -55,7 +55,7 @@
 
   <section id="ready" hidden>
     <h1>Your test is ready</h1>
-    <p>Your access code (we’ve emailed it to you too):</p>
+    <p id="codeNote">Your access code:</p>
     <div class="code" id="code"></div>
     <p id="plusNote" hidden>Your <b>counselling call</b> is included. Once the report card reaches you, we’ll WhatsApp you to book a time.</p>
     <a class="btn" id="go" href="/test/">Start my test →</a>
@@ -101,6 +101,7 @@
   var link = function (c) { return '/test/?code=' + encodeURIComponent(c); };
   function ready(code, plan) {
     $('code').textContent = code; $('go').href = link(code); $('plusNote').hidden = plan !== 'plus'; show('ready');
+    var to = q.get('to'); $('codeNote').textContent = to ? 'Your access code (we’ve also emailed it to ' + to + '):' : 'Your access code. Take a screenshot to keep it:';
     var n = plan === 'plus' ? 12 : 8; $('secs').textContent = n;
     var t = setInterval(function () { n--; $('secs').textContent = n; if (n <= 0) { clearInterval(t); location.href = link(code); } }, 1000);
   }
